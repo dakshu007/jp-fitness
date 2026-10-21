@@ -44,10 +44,9 @@ All facts below were verified against the Google Business listing and Play Store
 Business name:   JP Fitness (display as "JP FITNESS" in display font contexts)
 Tagline:         Transform your body. Build your confidence.   (from client's own poster)
 Type:            Unisex gym
-Phone (display): +91 99659 72440
-Phone (href):    tel:+919965972440
-Phone 2:         +91 82209 58770 (tel:+918220958770)
-WhatsApp:        https://wa.me/919965972440?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.
+Phone (display): +91 82209 58770
+Phone (href):    tel:+918220958770
+WhatsApp:        https://wa.me/918220958770?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.
 Address:         JP Fitness, DM Complex, 800/6, Kalapatti Main Rd, Indira Nagar,
                  Periyar Nagar, Nehru Nagar West, Coimbatore, Tamil Nadu 641048
 Landmark:        4th floor, above Grace and Bakes, near Nehru Nagar signal
@@ -272,7 +271,7 @@ Keywords appear naturally in H1/H2s, intro paragraphs, image alts, and FAQ answe
 Set `metadataBase: new URL("https://TODO_DOMAIN")` in the root layout. Find-and-replace TODO_DOMAIN once the domain is purchased.
 
 - **Home** · title: `JP Fitness Kalapatti | Best Unisex Gym in Coimbatore` · description: `Rated 5.0 on Google. Unisex gym on Kalapatti Main Road, Coimbatore with expert trainers, modern equipment and weight loss programs. Plans from ₹4,999.`
-- **Pricing** · title: `Gym Membership Fees in Coimbatore | JP Fitness Plans` · description: `JP Fitness membership: 3 months ₹4,999, 6 months ₹6,999, 12 months ₹9,999. Unisex gym in Kalapatti, Coimbatore. Call or WhatsApp 99659 72440 to join.`
+- **Pricing** · title: `Gym Membership Fees in Coimbatore | JP Fitness Plans` · description: `JP Fitness membership: 3 months ₹4,999, 6 months ₹6,999, 12 months ₹9,999. Unisex gym in Kalapatti, Coimbatore. Call or WhatsApp 82209 58770 to join.`
 - **Success Stories** · title: `Client Transformations | JP Fitness Coimbatore` · description: `Real weight loss and muscle gain results from JP Fitness members in Kalapatti, Coimbatore. Rated 5.0 on Google by our members.`
 - **Achievements** · title: `Our Achievements & Trainers | JP Fitness Kalapatti` · description: `Meet the certified trainers and competitive bodybuilding background behind JP Fitness, a 5.0-rated unisex gym in Kalapatti, Coimbatore.`
 - **Gallery** · title: `Gym Photos & Equipment Gallery | JP Fitness Kalapatti` · description: `Take a look inside JP Fitness: modern equipment, training floor and events at our unisex gym on Kalapatti Main Road, Coimbatore.`
@@ -290,7 +289,7 @@ Each page: canonical URL, Open Graph (title, description, og-image.jpg, type web
   "name": "JP Fitness",
   "description": "Unisex gym in Kalapatti, Coimbatore offering strength training, weight loss and weight gain programs, personal training and diet guidance.",
   "url": "https://TODO_DOMAIN",
-  "telephone": "+919965972440",
+  "telephone": "+918220958770",
   "image": "https://TODO_DOMAIN/images/og-image.jpg",
   "priceRange": "₹4,999 - ₹9,999",
   "address": {

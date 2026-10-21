@@ -21,7 +21,7 @@ import { eventWaLink, SITE_URL, strengthClassic as event } from "@/lib/data";
 export const metadata: Metadata = {
   title: "JP Strength Classic 2026 | Powerlifting Championship in Coimbatore",
   description:
-    "Open State and Open District bench press and deadlift championship by JP Fitness Centre on Sunday 28 June 2026 in Coimbatore. Entry ₹600 state, ₹500 district. Call 99659 72440 or 82209 58770 to enter.",
+    "Open State and Open District bench press and deadlift championship by JP Fitness Centre on Sunday 28 June 2026 in Coimbatore. Entry ₹600 state, ₹500 district. Call 82209 58770 to enter.",
   alternates: { canonical: "/events/" },
 };
 
@@ -207,7 +207,7 @@ export default function EventsPage() {
               sub="Reach the organisers for entries, rules and venue updates."
             />
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {event.contacts.map((contact) => (
               <a
                 key={contact.phoneDisplay}

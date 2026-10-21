@@ -24,12 +24,10 @@ export const business = {
   displayName: "JP FITNESS",
   tagline: "Transform your body. Build your confidence.",
   type: "Unisex gym",
-  phoneDisplay: "+91 99659 72440",
-  phoneHref: "tel:+919965972440",
-  phone2Display: "+91 82209 58770",
-  phone2Href: "tel:+918220958770",
+  phoneDisplay: "+91 82209 58770",
+  phoneHref: "tel:+918220958770",
   whatsappHref:
-    "https://wa.me/919965972440?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.",
+    "https://wa.me/918220958770?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.",
   addressLines: [
     "JP Fitness, DM Complex, 800/6, Kalapatti Main Rd",
     "Indira Nagar, Periyar Nagar, Nehru Nagar West",
@@ -54,7 +52,7 @@ export const business = {
 } as const;
 
 export function waLink(message: string): string {
-  return `https://wa.me/919965972440?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/918220958770?text=${encodeURIComponent(message)}`;
 }
 
 export interface NavLink {
@@ -241,7 +239,7 @@ export const faqs: Faq[] = [
   {
     question: "Is personal training available?",
     answer:
-      "Yes. Personal training and online coaching are available, with pricing on request. Call +91 99659 72440 or +91 82209 58770, or WhatsApp us for details.",
+      "Yes. Personal training and online coaching are available, with pricing on request. Call or WhatsApp +91 82209 58770 for details.",
     link: { href: "/success-stories", label: "See real member transformations" },
   },
   {
@@ -463,8 +461,7 @@ export const strengthClassic = {
     { label: "District Championship", price: "₹500" },
   ],
   contacts: [
-    { role: "Organiser", phoneDisplay: "+91 99659 72440", href: "tel:+919965972440" },
-    { role: "JP Fitness", phoneDisplay: "+91 82209 58770", href: "tel:+918220958770" },
+    { role: "Organiser", phoneDisplay: "+91 82209 58770", href: "tel:+918220958770" },
     { role: "Organiser", phoneDisplay: "+91 95008 58109", href: "tel:+919500858109" },
     { role: "APA Secretary", phoneDisplay: "+91 98422 60023", href: "tel:+919842260023" },
   ],
