@@ -92,12 +92,20 @@ export default function Footer() {
               ))}
               <span className="mt-2 block text-white/80">{business.landmark}</span>
             </address>
-            <a
-              href={business.phoneHref}
-              className="mt-3 inline-block py-1 text-sm font-semibold text-white hover:text-white/80"
-            >
-              {business.phoneDisplay}
-            </a>
+            <div className="mt-3 flex flex-col items-start">
+              <a
+                href={business.phoneHref}
+                className="inline-block py-1 text-sm font-semibold text-white hover:text-white/80"
+              >
+                {business.phoneDisplay}
+              </a>
+              <a
+                href={business.phone2Href}
+                className="inline-block py-1 text-sm font-semibold text-white hover:text-white/80"
+              >
+                {business.phone2Display}
+              </a>
+            </div>
             <div className="mt-4">
               <a
                 href={business.mapsUrl}

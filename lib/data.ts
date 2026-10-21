@@ -26,6 +26,8 @@ export const business = {
   type: "Unisex gym",
   phoneDisplay: "+91 99659 72440",
   phoneHref: "tel:+919965972440",
+  phone2Display: "+91 82209 58770",
+  phone2Href: "tel:+918220958770",
   whatsappHref:
     "https://wa.me/919965972440?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.",
   addressLines: [
@@ -239,7 +241,7 @@ export const faqs: Faq[] = [
   {
     question: "Is personal training available?",
     answer:
-      "Yes. Personal training and online coaching are available, with pricing on request. Call or WhatsApp +91 99659 72440 for details.",
+      "Yes. Personal training and online coaching are available, with pricing on request. Call +91 99659 72440 or +91 82209 58770, or WhatsApp us for details.",
     link: { href: "/success-stories", label: "See real member transformations" },
   },
   {
@@ -462,6 +464,7 @@ export const strengthClassic = {
   ],
   contacts: [
     { role: "Organiser", phoneDisplay: "+91 99659 72440", href: "tel:+919965972440" },
+    { role: "JP Fitness", phoneDisplay: "+91 82209 58770", href: "tel:+918220958770" },
     { role: "Organiser", phoneDisplay: "+91 95008 58109", href: "tel:+919500858109" },
     { role: "APA Secretary", phoneDisplay: "+91 98422 60023", href: "tel:+919842260023" },
   ],

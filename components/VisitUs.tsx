@@ -69,12 +69,20 @@ export default function VisitUs() {
               ))}
             </address>
             <p className="mt-3 text-sm font-semibold text-white">{business.landmark}</p>
-            <a
-              href={business.phoneHref}
-              className="mt-4 inline-block py-1 text-base font-semibold text-white hover:text-white/80"
-            >
-              {business.phoneDisplay}
-            </a>
+            <div className="mt-4 flex flex-col items-start">
+              <a
+                href={business.phoneHref}
+                className="inline-block py-1 text-base font-semibold text-white hover:text-white/80"
+              >
+                {business.phoneDisplay}
+              </a>
+              <a
+                href={business.phone2Href}
+                className="inline-block py-1 text-base font-semibold text-white hover:text-white/80"
+              >
+                {business.phone2Display}
+              </a>
+            </div>
             <div className="mt-6">
               <a href={business.mapsUrl} target="_blank" rel="noopener" className="btn-brand">
                 <MapPin className="h-4 w-4" aria-hidden="true" />

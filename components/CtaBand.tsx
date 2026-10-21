@@ -23,6 +23,10 @@ export default function CtaBand({ heading = "Ready to start?", sub }: CtaBandPro
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {business.phoneDisplay}
           </a>
+          <a className="btn-white-outline" href={business.phone2Href}>
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            Call {business.phone2Display}
+          </a>
           <a className="btn-ink" href={business.whatsappHref} target="_blank" rel="noopener">
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             WhatsApp us

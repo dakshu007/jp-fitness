@@ -46,6 +46,7 @@ Tagline:         Transform your body. Build your confidence.   (from client's ow
 Type:            Unisex gym
 Phone (display): +91 99659 72440
 Phone (href):    tel:+919965972440
+Phone 2:         +91 82209 58770 (tel:+918220958770)
 WhatsApp:        https://wa.me/919965972440?text=Hi%20JP%20Fitness!%20I%20want%20to%20know%20about%20membership%20plans.
 Address:         JP Fitness, DM Complex, 800/6, Kalapatti Main Rd, Indira Nagar,
                  Periyar Nagar, Nehru Nagar West, Coimbatore, Tamil Nadu 641048

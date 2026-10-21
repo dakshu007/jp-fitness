@@ -63,6 +63,10 @@ const jsonLd = {
     "Unisex gym in Kalapatti, Coimbatore offering strength training, weight loss and weight gain programs, personal training and diet guidance.",
   url: SITE_URL,
   telephone: "+919965972440",
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+919965972440", contactType: "customer service" },
+    { "@type": "ContactPoint", telephone: "+918220958770", contactType: "customer service" },
+  ],
   image: `${SITE_URL}/images/og-image.jpg`,
   priceRange: "₹4,999 - ₹9,999",
   address: {
