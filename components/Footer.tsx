@@ -142,10 +142,15 @@ export default function Footer() {
           <p className="text-sm text-muted">© 2026 JP Fitness. All rights reserved.</p>
           <p className="flex items-center gap-2 text-sm text-muted">
             Developed and Maintained by
-            <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+            <a
+              href="https://dakshesh.co.in/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 py-1 font-semibold text-white transition-colors hover:text-white/80"
+            >
               <DakshLogo className="h-6 w-6" />
               Dakshesh
-            </span>
+            </a>
           </p>
         </div>
       </div>
