@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { MessageCircle } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import PlanCard from "@/components/PlanCard";
 import OfferPill from "@/components/OfferPill";
@@ -9,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import Slashed from "@/components/Slashed";
 import { faqs, plans, waLink } from "@/lib/data";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "Gym Membership Fees in Coimbatore | JP Fitness Plans",
@@ -80,7 +80,7 @@ export default function PricingPage() {
               rel="noopener"
               className="btn-brand shrink-0"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               Ask on WhatsApp
             </a>
           </div>

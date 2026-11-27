@@ -1,5 +1,6 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { business } from "@/lib/data";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 interface CtaBandProps {
   heading?: string;
@@ -24,7 +25,7 @@ export default function CtaBand({ heading = "Ready to start?", sub }: CtaBandPro
             Call {business.phoneDisplay}
           </a>
           <a className="btn-ink" href={business.whatsappHref} target="_blank" rel="noopener">
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4" />
             WhatsApp us
           </a>
         </div>

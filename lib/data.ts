@@ -35,7 +35,7 @@ export const business = {
   ],
   landmark: "4th floor, above Grace and Bakes, near Nehru Nagar signal",
   geo: { lat: 11.0562424, lng: 77.0386703 },
-  rating: { value: "5.0", count: 21 },
+  rating: { value: "5.0", count: 65 },
   mapsUrl:
     "https://www.google.com/maps/place/?q=place_id:ChIJRZBs_5FXqDsRWqSqdEm3JyA",
   reviewUrl:
@@ -94,7 +94,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   { value: 5, decimals: 1, label: "Google rating" },
-  { value: 21, suffix: "+", label: "Five-star reviews" },
+  { value: 65, suffix: "+", label: "Five-star reviews" },
   { value: 6, suffix: "+", label: "Certified trainers" },
   { value: 7, label: "Days open a week" },
 ];
@@ -186,6 +186,9 @@ export const plans: Plan[] = [
     bonus: "2 months free",
   },
 ];
+
+/** The plan promoted in the sticky header offer bar. */
+export const offerPlan: Plan = plans.find((plan) => plan.bonus) ?? plans[plans.length - 1];
 
 export const planInclusions: string[] = [
   "Full gym access",
@@ -458,6 +461,8 @@ export const strengthClassic = {
     "Amateur Powerlifting Association and Amateur Powerlifting Association of Coimbatore (registered sports associations)",
   affiliations: "Affiliated with WPF, EPC, UWSFF, APSFC and NSF",
   dateDisplay: "Sunday, 28 June 2026",
+  /** The championship has taken place; entries are closed. */
+  closed: true,
   timeDisplay: "8:00 AM",
   isoStart: "2026-06-28T08:00:00+05:30",
   venue: "Coimbatore",
@@ -489,5 +494,5 @@ export const strengthClassic = {
 } as const;
 
 export const eventWaLink = waLink(
-  "Hi JP Fitness! I want to know about the JP Strength Classic 2026 championship."
+  "Hi JP Fitness! I want to know about upcoming JP Fitness events."
 );

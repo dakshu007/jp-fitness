@@ -5,8 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { Menu, X } from "lucide-react";
-import { business, navLinks } from "@/lib/data";
+import { ArrowRight, Gift, Menu, X } from "lucide-react";
+import { business, navLinks, offerPlan, planWaLink } from "@/lib/data";
 
 function normalise(path: string): string {
   return path !== "/" && path.endsWith("/") ? path.slice(0, -1) : path;
@@ -86,6 +86,34 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {/* Anniversary offer bar: stays pinned with the header on every page */}
+      <a
+        href={planWaLink(offerPlan)}
+        target="_blank"
+        rel="noopener"
+        className="offer-bar group block bg-brand text-white"
+      >
+        <span className="container-jp flex h-10 items-center justify-center gap-2 text-[13px] font-semibold sm:gap-3 sm:text-sm">
+          <Gift className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="hidden uppercase tracking-wider text-white/85 md:inline">
+            1st Anniversary Offer
+          </span>
+          <span className="hidden text-white/50 md:inline" aria-hidden="true">|</span>
+          <span className="whitespace-nowrap">
+            {offerPlan.duration} for <strong className="font-extrabold">{offerPlan.priceDisplay}</strong>
+          </span>
+          {offerPlan.bonus ? (
+            <span className="hidden whitespace-nowrap rounded bg-white px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-dark sm:inline">
+              {offerPlan.bonus}
+            </span>
+          ) : null}
+          <span className="inline-flex items-center gap-1 whitespace-nowrap underline-offset-4 group-hover:underline">
+            Claim
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </span>
+      </a>
+
       <nav className="container-jp flex h-16 items-center justify-between md:h-20" aria-label="Main">
         <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
           <Image

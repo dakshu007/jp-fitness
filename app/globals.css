@@ -147,3 +147,55 @@ summary.faq-summary {
 summary.faq-summary::-webkit-details-marker {
   display: none;
 }
+
+/* Sticky offer bar: a slow light sweep draws the eye without moving layout */
+.offer-bar {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(90deg, var(--color-brand-dark), var(--color-brand) 50%, var(--color-brand-dark));
+}
+
+.offer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: offer-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes offer-sweep {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Hero legibility over the gym photo */
+.hero-text-shadow {
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.55), 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(228 36 57 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgb(228 36 57 / 0);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-bar::after,
+  .pulse-dot {
+    animation: none;
+  }
+}

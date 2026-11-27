@@ -1,9 +1,10 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { business, heroPhoto } from "@/lib/data";
 import Slashed from "@/components/Slashed";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 /**
  * Hero load sequence runs on pure CSS animations (see globals.css), so the H1
@@ -32,19 +33,29 @@ export default function Hero() {
           className="object-cover"
         />
       </div>
-      {/* Ink-to-transparent overlay for text legibility */}
+      {/* Layered overlays: darken the text side, fade into the page, warm red glow */}
+      <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40"
+        className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/75 to-ink/10"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -left-40 top-1/4 h-[28rem] w-[28rem] rounded-full bg-brand/20 blur-[120px]"
         aria-hidden="true"
       />
 
-      <div className="container-jp relative z-10 pb-24 pt-32 md:pt-36">
+      <div className="container-jp relative z-10 pb-24 pt-40 md:pt-48">
         <div className="max-w-3xl">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.22em] text-muted sm:text-sm">
+          <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur-sm sm:px-4 sm:text-sm sm:tracking-[0.22em]">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
             Unisex gym &middot; Kalapatti, Coimbatore
           </p>
 
-          <h1 className="display-heading mt-5 text-[clamp(2.5rem,7vw,5rem)] leading-[1.04] text-white">
+          <h1 className="display-heading hero-text-shadow mt-6 text-[clamp(2.5rem,7vw,5rem)] leading-[1.04] text-white">
             <span className="block">
               {LINE_ONE.map((w, i) => (
                 <Fragment key={w}>
@@ -78,7 +89,7 @@ export default function Hero() {
           </h1>
 
           <p
-            className="animate-fade-up mt-6 max-w-xl text-base leading-[1.7] text-muted md:text-lg"
+            className="animate-fade-up hero-text-shadow mt-7 max-w-xl text-base font-medium leading-[1.7] text-white/85 md:text-lg"
             style={delay(0.2)}
           >
             A unisex gym on Kalapatti Main Road with modern equipment, certified
@@ -86,26 +97,55 @@ export default function Hero() {
           </p>
 
           <div className="animate-fade-up mt-8 flex flex-col gap-3 sm:flex-row" style={delay(0.3)}>
-            <a href={business.whatsappHref} target="_blank" rel="noopener" className="btn-brand">
+            <a
+              href={business.whatsappHref}
+              target="_blank"
+              rel="noopener"
+              className="btn-brand shadow-[0_10px_30px_-8px_rgb(228_36_57/0.75)]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
               Start with a free visit
             </a>
-            <Link href="/pricing" className="btn-outline">
+            <Link
+              href="/pricing"
+              className="btn-outline group border-white/25 bg-white/10 backdrop-blur-sm hover:border-white/60 hover:bg-white/15"
+            >
               View membership plans
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
+          {/* Trust strip: Google rating highlighted */}
           <div
-            className="animate-fade-up mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
+            className="animate-fade-up mt-10 flex flex-col items-stretch sm:inline-flex sm:flex-row overflow-hidden rounded-xl border border-white/15 bg-ink/55 backdrop-blur-md"
             style={delay(0.4)}
           >
-            <span className="flex items-center gap-1.5 font-semibold text-white">
-              <Star className="h-4 w-4 fill-brand text-brand" aria-hidden="true" />
-              {business.rating.value} on Google
-            </span>
-            <span aria-hidden="true">&middot;</span>
-            <span>{business.rating.count}+ reviews</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>6+ certified trainers</span>
+            <div className="flex items-center gap-3 px-5 py-3.5">
+              <span className="display-heading text-4xl leading-none text-white">
+                {business.rating.value}
+              </span>
+              <span>
+                <span className="flex gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </span>
+                <span className="mt-1 block text-sm font-semibold text-white">
+                  {business.rating.count} five-star reviews on Google
+                </span>
+              </span>
+            </div>
+            <div className="flex items-center gap-3 border-t border-white/10 px-5 py-3.5 sm:border-l sm:border-t-0">
+              <span className="display-heading text-4xl leading-none text-brand">6+</span>
+              <span className="text-sm font-semibold leading-tight text-white">
+                Certified
+                <br />
+                trainers
+              </span>
+            </div>
           </div>
         </div>
       </div>

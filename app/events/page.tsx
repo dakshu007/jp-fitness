@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   Calendar,
+  CircleCheck,
   Clock,
   Dumbbell,
   MapPin,
-  MessageCircle,
-  Phone,
   Scale,
   Ticket,
   Trophy,
@@ -17,6 +16,7 @@ import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/CtaBand";
 import Slashed from "@/components/Slashed";
 import { eventWaLink, SITE_URL, strengthClassic as event } from "@/lib/data";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "JP Strength Classic 2026 | Powerlifting Championship in Coimbatore",
@@ -79,6 +79,21 @@ export default function EventsPage() {
       {/* Poster + key details */}
       <section>
         <div className="container-jp py-16 md:py-24">
+          {event.closed ? (
+            <div
+              role="status"
+              className="mb-10 flex flex-col gap-3 rounded-lg border border-brand/50 bg-brand/10 p-5 sm:flex-row sm:items-center sm:gap-4"
+            >
+              <span className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                <CircleCheck className="h-4 w-4" aria-hidden="true" />
+                Event closed
+              </span>
+              <p className="text-sm leading-[1.7] text-white md:text-base">
+                The championship took place on {event.dateDisplay}. Entries are now closed.
+                Thank you to every athlete, coach and supporter.
+              </p>
+            </div>
+          ) : null}
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,400px)_1fr]">
             <Reveal>
               <div className="overflow-hidden rounded-lg border border-line">
@@ -104,6 +119,9 @@ export default function EventsPage() {
                         Date
                       </h2>
                       <p className="mt-1 font-semibold text-white">{event.dateDisplay}</p>
+                      {event.closed ? (
+                        <p className="mt-1 text-sm font-semibold text-brand">Event closed</p>
+                      ) : null}
                     </div>
                   </div>
                   <div className={detailCard}>
@@ -122,7 +140,9 @@ export default function EventsPage() {
                         Venue
                       </h2>
                       <p className="mt-1 font-semibold text-white">{event.venue}</p>
-                      <p className="mt-1 text-sm text-muted-bright">{event.venueNote}</p>
+                      {event.closed ? null : (
+                        <p className="mt-1 text-sm text-muted-bright">{event.venueNote}</p>
+                      )}
                     </div>
                   </div>
                   <div className={detailCard}>
@@ -146,8 +166,13 @@ export default function EventsPage() {
                   <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted">
                     <Ticket className="h-5 w-5 text-brand" aria-hidden="true" />
                     Entry fees
+                    {event.closed ? (
+                      <span className="ml-auto rounded border border-line px-2 py-0.5 text-xs text-muted-bright">
+                        Closed
+                      </span>
+                    ) : null}
                   </h2>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div className={`mt-4 grid gap-4 sm:grid-cols-2 ${event.closed ? "opacity-60" : ""}`}>
                     {event.fees.map((fee) => (
                       <div
                         key={fee.label}
@@ -189,7 +214,9 @@ export default function EventsPage() {
                 <p className="mt-6 text-sm leading-[1.7] text-muted">
                   Organised by the {event.organisers}. {event.affiliations}.
                 </p>
-                <p className="mt-3 text-sm leading-[1.7] text-muted-bright">{event.invite}</p>
+                {event.closed ? null : (
+                  <p className="mt-3 text-sm leading-[1.7] text-muted-bright">{event.invite}</p>
+                )}
                 <p className="display-heading mt-6 text-xl text-white">{event.motto}</p>
               </Reveal>
             </div>
@@ -197,35 +224,20 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Contacts + register */}
+      {/* Entries closed */}
       <section className="border-t border-line">
         <div className="container-jp py-16 md:py-24">
           <Reveal>
             <SectionHeader
-              eyebrow="Enter the championship"
-              title="CALL OR MESSAGE TO TAKE PART"
-              sub="Reach the organisers for entries, rules and venue updates."
+              eyebrow="Entries closed"
+              title="THANK YOU, CHAMPIONS"
+              sub={`The ${event.name} took place on ${event.dateDisplay}. Message us to hear about upcoming JP Fitness events first.`}
             />
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {event.contacts.map((contact) => (
-              <a
-                key={contact.phoneDisplay}
-                href={contact.href}
-                className="group rounded-lg border border-line bg-surface p-5 transition-colors hover:border-brand"
-              >
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
-                  <Phone className="h-4 w-4 text-brand" aria-hidden="true" />
-                  {contact.role}
-                </p>
-                <p className="mt-2 font-semibold text-white">{contact.phoneDisplay}</p>
-              </a>
-            ))}
-          </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={eventWaLink} target="_blank" rel="noopener" className="btn-brand">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Ask about the championship
+              <WhatsAppIcon className="h-4 w-4" />
+              Ask about upcoming events
             </a>
           </div>
         </div>

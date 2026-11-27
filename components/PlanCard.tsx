@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, MessageCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import { m } from "motion/react";
 import { planInclusions, planWaLink, type Plan } from "@/lib/data";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 interface PlanCardProps {
   plan: Plan;
@@ -69,7 +70,7 @@ export default function PlanCard({ plan, large = false }: PlanCardProps) {
         rel="noopener"
         className={`mt-6 w-full ${plan.best ? "btn-brand" : "btn-outline"}`}
       >
-        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        <WhatsAppIcon className="h-4 w-4" />
         Join via WhatsApp
       </a>
     </m.div>
