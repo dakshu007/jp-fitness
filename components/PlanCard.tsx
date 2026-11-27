@@ -30,6 +30,12 @@ export default function PlanCard({ plan, large = false }: PlanCardProps) {
         </span>
       ) : null}
 
+      {plan.bonus ? (
+        <span className="absolute -top-3 right-6 rounded bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
+          {plan.bonus}
+        </span>
+      ) : null}
+
       <h3 className="display-heading text-xl text-white">{plan.duration}</h3>
       <p className="mt-3">
         <span

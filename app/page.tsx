@@ -7,6 +7,7 @@ import StatCounter from "@/components/StatCounter";
 import SectionHeader from "@/components/SectionHeader";
 import Reveal from "@/components/Reveal";
 import PlanCard from "@/components/PlanCard";
+import OfferPill from "@/components/OfferPill";
 import TestimonialCard from "@/components/TestimonialCard";
 import AppDownload from "@/components/AppDownload";
 import InstagramGrid from "@/components/InstagramGrid";
@@ -150,7 +151,10 @@ export default function HomePage() {
               sub="Every plan includes full gym access, all equipment, trainer guidance and diet guidance."
             />
           </Reveal>
-          <div className="mt-12 grid gap-5 pt-3 md:grid-cols-3">
+          <div className="mt-10">
+            <OfferPill />
+          </div>
+          <div className="mt-6 grid gap-5 pt-3 md:grid-cols-3">
             {plans.map((plan) => (
               <PlanCard key={plan.id} plan={plan} />
             ))}

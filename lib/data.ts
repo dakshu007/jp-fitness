@@ -167,13 +167,24 @@ export interface Plan {
   duration: string;
   priceDisplay: string;
   best: boolean;
+  /** Bonus months shown as a badge, e.g. "2 months free". */
+  bonus?: string;
 }
+
+/** Label for the current offer, shown above the plan cards. */
+export const planOfferLabel = "1st Anniversary Special Offer";
 
 /** Prices from the client's current offer poster. Never invent a strike-through price. */
 export const plans: Plan[] = [
   { id: "3-months", duration: "3 months", priceDisplay: "₹4,999", best: false },
   { id: "6-months", duration: "6 months", priceDisplay: "₹6,999", best: false },
-  { id: "12-months", duration: "12 months", priceDisplay: "₹9,999", best: true },
+  {
+    id: "12-months",
+    duration: "12 + 2 months",
+    priceDisplay: "₹9,999",
+    best: true,
+    bonus: "2 months free",
+  },
 ];
 
 export const planInclusions: string[] = [

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import PlanCard from "@/components/PlanCard";
+import OfferPill from "@/components/OfferPill";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -47,6 +48,9 @@ export default function PricingPage() {
       <section>
         <div className="container-jp py-16 md:py-24">
           <h2 className="sr-only">Membership plans and prices</h2>
+          <div className="mb-6">
+            <OfferPill />
+          </div>
           <div className="grid gap-5 pt-3 md:grid-cols-3 md:gap-6">
             {plans.map((plan) => (
               <PlanCard key={plan.id} plan={plan} large />
